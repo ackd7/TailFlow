@@ -90,7 +90,8 @@ jobs:
       - name: Run Unit Tests & Build Windows Distributions
         shell: pwsh
         run: |
-          .\gradlew.bat -PskipAndroid=true -PappVersion=${{ steps.ver.outputs.version }} :shared:desktopTest :desktopApp:createDistributable :desktopApp:packageMsi --no-daemon
+          $v = "${{ steps.ver.outputs.version }}"
+          .\gradlew.bat "-PskipAndroid=true" "-PappVersion=$v" :shared:desktopTest :desktopApp:createDistributable :desktopApp:packageMsi --no-daemon
 
       - name: Stage Windows artifacts
         shell: pwsh

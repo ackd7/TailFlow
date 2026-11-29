@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "io.tailflow.android"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "io.tailflow.android"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = providers.gradleProperty("appVersionCode").orElse("10000").get().toInt()
         versionName = providers.gradleProperty("appVersion").orElse("1.0.0").get()
     }
